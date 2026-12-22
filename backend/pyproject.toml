@@ -1,0 +1,13 @@
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+line-length = 88
+exclude = [".venv", "alembic"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
