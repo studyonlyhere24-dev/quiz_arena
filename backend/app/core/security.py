@@ -1,6 +1,6 @@
-from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
 import hmac
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 from typing import Literal
 
 import jwt
@@ -51,7 +51,7 @@ def create_access_token(
 ) -> str:
     """Sign a JWT access token carrying user subject, role, issuer, and expiry."""
     cfg = settings or get_settings()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     delta = expires_delta or timedelta(minutes=cfg.jwt_expire_minutes)
     payload = {
         "sub": str(user_id),
@@ -78,7 +78,7 @@ def decode_access_token(token: str, settings: Settings | None = None) -> TokenPa
         role = claims["role"]
         if role not in ("STUDENT", "TEACHER"):
             return None
-        exp = datetime.fromtimestamp(int(claims["exp"]), tz=timezone.utc)
+        exp = datetime.fromtimestamp(int(claims["exp"]), tz=UTC)
         return TokenPayload(user_id=user_id, role=role, exp=exp)
     except (jwt.PyJWTError, ValueError, TypeError, KeyError):
         return None

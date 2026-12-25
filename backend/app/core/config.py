@@ -1,5 +1,5 @@
-from functools import lru_cache
 import secrets
+from functools import lru_cache
 from typing import Literal
 from urllib.parse import urlparse
 
@@ -36,7 +36,9 @@ class Settings(BaseSettings):
 
     teacher_invite_code: str = ""
 
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000"
+    cors_origins: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000"
+    )
 
     opentdb_base_url: str = "https://opentdb.com/api.php"
     opentdb_timeout_seconds: float = Field(default=5.0, gt=0.5, le=15.0)
