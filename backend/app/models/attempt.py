@@ -6,7 +6,6 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     DateTime,
-    Enum as SqlEnum,
     Float,
     ForeignKey,
     Index,
@@ -14,9 +13,11 @@ from sqlalchemy import (
     UniqueConstraint,
     text,
 )
+from sqlalchemy import Enum as SqlEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
+from app.models.quiz import QuizLanguage
 
 if TYPE_CHECKING:
     from app.models.question import Question
@@ -81,6 +82,12 @@ class Attempt(Base):
         nullable=False,
         default=AttemptStatus.IN_PROGRESS,
         index=True,
+    )
+    language_used: Mapped[QuizLanguage] = mapped_column(
+        SqlEnum(QuizLanguage, name="quiz_language", native_enum=False, length=8),
+        nullable=False,
+        default=QuizLanguage.FR,
+        server_default=text("'FR'"),
     )
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     deadline_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
