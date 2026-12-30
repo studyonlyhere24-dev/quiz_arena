@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
-    Enum as SqlEnum,
     Float,
     ForeignKey,
     Index,
@@ -12,6 +11,7 @@ from sqlalchemy import (
     String,
     Text,
 )
+from sqlalchemy import Enum as SqlEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
@@ -52,8 +52,14 @@ class Quiz(Base, TimestampMixin):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
+    title_fr: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    title_en: Mapped[str | None] = mapped_column(String(200), nullable=True)
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
-    category: Mapped[str] = mapped_column(String(100), nullable=False, default="Général", index=True)
+    description_fr: Mapped[str | None] = mapped_column(Text, nullable=True)
+    description_en: Mapped[str | None] = mapped_column(Text, nullable=True)
+    category: Mapped[str] = mapped_column(
+        String(100), nullable=False, default="Général", index=True
+    )
     status: Mapped[QuizStatus] = mapped_column(
         SqlEnum(QuizStatus, name="quiz_status", native_enum=False, length=20),
         nullable=False,
@@ -72,7 +78,9 @@ class Quiz(Base, TimestampMixin):
         nullable=False,
         default=QuizLanguage.FR,
     )
-    allow_student_language_choice: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    allow_student_language_choice: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False
+    )
     duration_seconds: Mapped[int] = mapped_column(Integer, nullable=False, default=600)
     network_margin_seconds: Mapped[int] = mapped_column(Integer, nullable=False, default=15)
     points_correct: Mapped[float] = mapped_column(Float, nullable=False, default=2.0)
